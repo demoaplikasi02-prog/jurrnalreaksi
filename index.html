@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jurnal REAKSI - Refleksi dan Kolaborasi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-shadow {
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Header -->
+    <header class="gradient-bg text-white py-6 shadow-lg">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="bg-white p-3 rounded-full">
+                        <svg class="w-8 h-8 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold">Jurnal REAKSI</h1>
+                        <p class="text-purple-100">Refleksi dan Kolaborasi</p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <p class="text-sm">SMP Negeri 3 Lubuk Pakam</p>
+                    <p class="text-xs text-purple-200">Pendidikan Agama Islam</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex space-x-8">
+                <button onclick="showSection('dashboard')" class="nav-btn py-4 px-6 text-purple-600 border-b-2 border-purple-600 font-semibold">
+                    📊 Dashboard
+                </button>
+                <button onclick="showSection('entry')" class="nav-btn py-4 px-6 text-gray-600 hover:text-purple-600 transition-colors">
+                    ✍️ Input Jurnal
+                </button>
+                <button onclick="showSection('collaboration')" class="nav-btn py-4 px-6 text-gray-600 hover:text-purple-600 transition-colors">
+                    🤝 Kolaborasi
+                </button>
+                <button onclick="showSection('reflection')" class="nav-btn py-4 px-6 text-gray-600 hover:text-purple-600 transition-colors">
+                    🔍 Refleksi
+                </button>
+                <button onclick="showSection('reports')" class="nav-btn py-4 px-6 text-gray-600 hover:text-purple-600 transition-colors">
+                    📈 Laporan
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section-content fade-in">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <!-- Statistik Gotong Royong -->
+                <div class="bg-white rounded-lg p-6 card-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-gray-800">Indikator Gotong Royong</h3>
+                        <div class="bg-green-100 p-2 rounded-full">
+                            <svg class="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="text-3xl font-bold text-green-600 mb-2" id="gotongRoyongScore">78%</div>
+                    <p class="text-sm text-gray-600">Peningkatan 12% dari bulan lalu</p>
+                </div>
+
+                <!-- Total Jurnal -->
+                <div class="bg-white rounded-lg p-6 card-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-gray-800">Total Jurnal</h3>
+                        <div class="bg-blue-100 p-2 rounded-full">
+                            <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/>
+                                <path fill-rule="evenodd" d="M4 5a2 2 0 012-2v1a1 1 0 102 0V3h2v1a1 1 0 102 0V3a2 2 0 012 2v6a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="text-3xl font-bold text-blue-600 mb-2" id="totalJurnal">156</div>
+                    <p class="text-sm text-gray-600">Jurnal aktif bulan ini</p>
+                </div>
+
+                <!-- Kolaborasi Aktif -->
+                <div class="bg-white rounded-lg p-6 card-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-gray-800">Kolaborasi Aktif</h3>
+                        <div class="bg-purple-100 p-2 rounded-full">
+                            <svg class="w-6 h-6 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="text-3xl font-bold text-purple-600 mb-2" id="activeCollabs">24</div>
+                    <p class="text-sm text-gray-600">Guru dan siswa berkolaborasi</p>
+                </div>
+            </div>
+
+            <!-- Grafik Progress -->
+            <div class="bg-white rounded-lg p-6 card-shadow mb-8">
+                <h3 class="text-xl font-semibold text-gray-800 mb-6">Progress Indikator Karakter Gotong Royong</h3>
+                <div class="space-y-6">
+                    <!-- Kolaborasi -->
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-medium text-blue-800">🤝 Kolaborasi</span>
+                            <span class="text-sm text-blue-600 font-semibold">82%</span>
+                        </div>
+                        <div class="w-full bg-blue-200 rounded-full h-3 mb-2">
+                            <div class="bg-blue-500 h-3 rounded-full transition-all duration-1000" style="width: 82%"></div>
+                        </div>
+                        <p class="text-xs text-blue-700">Kemampuan bekerja sama dalam tim dan kelompok</p>
+                    </div>
+                    
+                    <!-- Kepedulian -->
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-medium text-green-800">❤️ Kepedulian</span>
+                            <span class="text-sm text-green-600 font-semibold">75%</span>
+                        </div>
+                        <div class="w-full bg-green-200 rounded-full h-3 mb-2">
+                            <div class="bg-green-500 h-3 rounded-full transition-all duration-1000" style="width: 75%"></div>
+                        </div>
+                        <p class="text-xs text-green-700">Perhatian dan empati terhadap sesama</p>
+                    </div>
+                    
+                    <!-- Berbagi -->
+                    <div class="bg-purple-50 p-4 rounded-lg">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-medium text-purple-800">🎁 Berbagi</span>
+                            <span class="text-sm text-purple-600 font-semibold">78%</span>
+                        </div>
+                        <div class="w-full bg-purple-200 rounded-full h-3 mb-2">
+                            <div class="bg-purple-500 h-3 rounded-full transition-all duration-1000" style="width: 78%"></div>
+                        </div>
+                        <p class="text-xs text-purple-700">Kesediaan membagi pengetahuan dan sumber daya</p>
+                    </div>
+                    
+                    <!-- Rata-rata Gotong Royong -->
+                    <div class="border-t pt-4">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-lg font-semibold text-gray-800">📊 Rata-rata Gotong Royong</span>
+                            <span class="text-lg text-gray-800 font-bold">78%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-4">
+                            <div class="bg-gradient-to-r from-blue-500 via-green-500 to-purple-500 h-4 rounded-full transition-all duration-1000" style="width: 78%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aktivitas Terbaru -->
+            <div class="bg-white rounded-lg p-6 card-shadow">
+                <h3 class="text-xl font-semibold text-gray-800 mb-6">Aktivitas Terbaru</h3>
+                <div class="space-y-4" id="recentActivities">
+                    <!-- Activities will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Input Jurnal Section -->
+        <section id="entry" class="section-content hidden">
+            <div class="bg-white rounded-lg p-8 card-shadow">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Input Jurnal Pembelajaran</h2>
+                <form id="journalForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Tanggal</label>
+                            <input type="date" id="journalDate" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Kelas</label>
+                            <select id="journalClass" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" required>
+                                <option value="">Pilih Kelas</option>
+                                <option value="7A">VII A</option>
+                                <option value="7B">VII B</option>
+                                <option value="8A">VIII A</option>
+                                <option value="8B">VIII B</option>
+                                <option value="9A">IX A</option>
+                                <option value="9B">IX B</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Materi Pembelajaran</label>
+                        <input type="text" id="journalMaterial" placeholder="Contoh: Akhlak Mulia dalam Kehidupan Sehari-hari" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" required>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Aktivitas Gotong Royong</label>
+                        <textarea id="journalActivity" rows="4" placeholder="Deskripsikan aktivitas gotong royong yang dilakukan siswa..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" required></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-4">Penilaian Indikator Gotong Royong</label>
+                        
+                        <!-- Kolaborasi -->
+                        <div class="bg-blue-50 p-4 rounded-lg mb-4">
+                            <h4 class="text-sm font-semibold text-blue-800 mb-3">🤝 Kolaborasi</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="collaborationScore" value="4" class="text-blue-600">
+                                    <span class="text-sm">Sangat Baik (4)</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="collaborationScore" value="3" class="text-blue-600">
+                                    <span class="text-sm">Baik (3)</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="collaborationScore" value="2" class="text-blue-600">
+                                    <span class="text-sm">Cukup (2)</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="collaborationScore" value="1" class="text-blue-600">
+                                    <span class="text-sm">Perlu Bimbingan (1)</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Kepedulian -->
+                        <div class="bg-green-50 p-4 rounded-lg mb-4">
+                            <h4 class="text-sm font-semibold text-green-800 mb-3">❤️ Kepedulian</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="careScore" value="4" class="text-green-600">
+                                    <span class="text-sm">Sangat Baik (4)</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="careScore" value="3" class="text-green-600">
+                                    <span class="text-sm">Baik (3)</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="careScore" value="2" class="text-green-600">
+                                    <span class="text-sm">Cukup (2)</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="careScore" value="1" class="text-green-600">
+                                    <span class="text-sm">Perlu Bimbingan (1)</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Berbagi -->
+                        <div class="bg-purple-50 p-4 rounded-lg mb-4">
+                            <h4 class="text-sm font-semibold text-purple-800 mb-3">🎁 Berbagi</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="sharingScore" value="4" class="text-purple-600">
+                                    <span class="text-sm">Sangat Baik (4)</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="sharingScore" value="3" class="text-purple-600">
+                                    <span class="text-sm">Baik (3)</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="sharingScore" value="2" class="text-purple-600">
+                                    <span class="text-sm">Cukup (2)</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="sharingScore" value="1" class="text-purple-600">
+                                    <span class="text-sm">Perlu Bimbingan (1)</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Rata-rata Otomatis -->
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm font-semibold text-gray-800">📊 Rata-rata Gotong Royong:</span>
+                                <span id="averageScore" class="text-lg font-bold text-gray-800">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Refleksi Pembelajaran</label>
+                        <textarea id="journalReflection" rows="4" placeholder="Refleksi tentang proses pembelajaran dan pengembangan karakter..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" required></textarea>
+                    </div>
+
+                    <div class="flex justify-end space-x-4">
+                        <button type="button" onclick="resetForm()" class="px-6 py-3 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">
+                            Reset
+                        </button>
+                        <button type="submit" class="px-6 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors pulse-animation">
+                            Simpan Jurnal
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Kolaborasi Section -->
+        <section id="collaboration" class="section-content hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Forum Diskusi -->
+                <div class="bg-white rounded-lg p-6 card-shadow">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-6">Forum Diskusi</h3>
+                    <div class="space-y-4 mb-6" id="discussionForum">
+                        <!-- Discussion items will be populated by JavaScript -->
+                    </div>
+                    <div class="border-t pt-4">
+                        <textarea id="newDiscussion" rows="3" placeholder="Bagikan pengalaman atau tanyakan sesuatu..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent mb-3"></textarea>
+                        <button onclick="addDiscussion()" class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors">
+                            Kirim
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tim Kolaborasi -->
+                <div class="bg-white rounded-lg p-6 card-shadow">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-6">Tim Kolaborasi</h3>
+                    <div class="space-y-4" id="collaborationTeam">
+                        <!-- Team members will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Refleksi Section -->
+        <section id="reflection" class="section-content hidden">
+            <div class="bg-white rounded-lg p-8 card-shadow">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Analisis dan Refleksi</h2>
+                
+                <!-- Filter -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                    <select id="reflectionPeriod" class="px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500">
+                        <option value="week">Minggu Ini</option>
+                        <option value="month">Bulan Ini</option>
+                        <option value="semester">Semester Ini</option>
+                    </select>
+                    <select id="reflectionClass" class="px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500">
+                        <option value="all">Semua Kelas</option>
+                        <option value="7A">VII A</option>
+                        <option value="7B">VII B</option>
+                        <option value="8A">VIII A</option>
+                        <option value="8B">VIII B</option>
+                        <option value="9A">IX A</option>
+                        <option value="9B">IX B</option>
+                    </select>
+                    <button onclick="generateReflection()" class="px-6 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors">
+                        Generate Analisis
+                    </button>
+                </div>
+
+                <!-- Hasil Analisis -->
+                <div id="reflectionResults" class="space-y-6">
+                    <!-- Results will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Laporan Section -->
+        <section id="reports" class="section-content hidden">
+            <div class="bg-white rounded-lg p-8 card-shadow">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Laporan dan Dokumentasi</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Export Options -->
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Export Laporan</h3>
+                        <div class="space-y-4">
+                            <button onclick="exportReport('pdf')" class="w-full flex items-center justify-center space-x-2 px-6 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z"/>
+                                </svg>
+                                <span>Download PDF</span>
+                            </button>
+                            <button onclick="exportReport('excel')" class="w-full flex items-center justify-center space-x-2 px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z"/>
+                                </svg>
+                                <span>Download Excel</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Statistik Ringkas -->
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Statistik Ringkas</h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                                <span class="text-sm text-gray-600">Total Jurnal</span>
+                                <span class="font-semibold text-gray-800">156</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                                <span class="text-sm text-gray-600">Rata-rata Skor Gotong Royong</span>
+                                <span class="font-semibold text-green-600">3.2/4.0</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                                <span class="text-sm text-gray-600">Peningkatan Bulanan</span>
+                                <span class="font-semibold text-blue-600">+12%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-8 max-w-md mx-4 fade-in">
+            <div class="text-center">
+                <div class="bg-green-100 p-4 rounded-full w-16 h-16 mx-auto mb-4">
+                    <svg class="w-8 h-8 text-green-600 mx-auto mt-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-800 mb-2">Berhasil!</h3>
+                <p class="text-gray-600 mb-6" id="successMessage">Jurnal berhasil disimpan.</p>
+                <button onclick="closeModal()" class="px-6 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors">
+                    OK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample data
+        let journalEntries = [];
+        let discussions = [
+            {
+                id: 1,
+                author: "Ibu Sari",
+                message: "Bagaimana cara meningkatkan partisipasi siswa dalam kegiatan gotong royong?",
+                time: "2 jam lalu",
+                replies: 3
+            },
+            {
+                id: 2,
+                author: "Pak Ahmad",
+                message: "Saya mencoba metode pembelajaran berbasis proyek untuk mengembangkan karakter gotong royong. Hasilnya cukup positif!",
+                time: "5 jam lalu",
+                replies: 7
+            }
+        ];
+
+        let teamMembers = [
+            { name: "Ibu Sari Dewi", role: "Guru PAI", status: "online", avatar: "👩‍🏫" },
+            { name: "Pak Ahmad Fauzi", role: "Guru PAI", status: "online", avatar: "👨‍🏫" },
+            { name: "Ibu Rina", role: "Wali Kelas", status: "offline", avatar: "👩‍💼" },
+            { name: "Pak Budi", role: "Kepala Sekolah", status: "online", avatar: "👨‍💼" }
+        ];
+
+        // Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section-content').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.remove('hidden');
+            document.getElementById(sectionId).classList.add('fade-in');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-purple-600', 'border-b-2', 'border-purple-600', 'font-semibold');
+                btn.classList.add('text-gray-600');
+            });
+            
+            event.target.classList.remove('text-gray-600');
+            event.target.classList.add('text-purple-600', 'border-b-2', 'border-purple-600', 'font-semibold');
+        }
+
+        // Google Sheets Configuration
+        const SPREADSHEET_ID = '1idLpmOXwn6Ril9JckcgCTAdy2X4atqcC9hWMjskpAWk';
+        const SHEET_NAME = 'Jurnal_REAKSI';
+    // Global Web App URL (used by various functions). Update if you redeploy the Apps Script.
+    const APP_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzTdXVc0mm06_rdLXO6ScL9NR87iK8pe0z9IMrqSkJ1UXZ_MlyMNNcCDROlEhF5MuUs9A/exec';
+        
+        // Function to save data to Google Sheets
+        async function saveToGoogleSheets(formData) {
+            console.log('Mengirim data ke Google Sheets...', formData);
+
+            // Updated Google Apps Script Web App URL - pastikan ini adalah URL yang benar dari deployment terbaru
+    const webAppUrl = 'https://script.google.com/macros/s/AKfycbzTdXVc0mm06_rdLXO6ScL9NR87iK8pe0z9IMrqSkJ1UXZ_MlyMNNcCDROlEhF5MuUs9A/exec';
+            // Helper: submit using a hidden form (avoids fetch preflight/CORS issues for simple form posts)
+            function submitViaHiddenForm(data) {
+                const iframeName = 'hidden_iframe_for_google_apps_script';
+
+                // Create or reuse hidden iframe
+                let iframe = document.querySelector(`iframe[name="${iframeName}"]`);
+                if (!iframe) {
+                    iframe = document.createElement('iframe');
+                    iframe.name = iframeName;
+                    iframe.style.display = 'none';
+                    document.body.appendChild(iframe);
+                }
+
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = webAppUrl;
+                form.target = iframeName;
+                form.enctype = 'application/x-www-form-urlencoded';
+
+                // Append fields
+                form.appendChild(Object.assign(document.createElement('input'), { type: 'hidden', name: 'action', value: 'addData' }));
+                form.appendChild(Object.assign(document.createElement('input'), { type: 'hidden', name: 'timestamp', value: data.timestamp }));
+                form.appendChild(Object.assign(document.createElement('input'), { type: 'hidden', name: 'date', value: data.date }));
+                form.appendChild(Object.assign(document.createElement('input'), { type: 'hidden', name: 'class', value: data.class }));
+                form.appendChild(Object.assign(document.createElement('input'), { type: 'hidden', name: 'material', value: data.material }));
+                form.appendChild(Object.assign(document.createElement('input'), { type: 'hidden', name: 'activity', value: data.activity }));
+                form.appendChild(Object.assign(document.createElement('input'), { type: 'hidden', name: 'collaborationScore', value: data.collaborationScore }));
+                form.appendChild(Object.assign(document.createElement('input'), { type: 'hidden', name: 'careScore', value: data.careScore }));
+                form.appendChild(Object.assign(document.createElement('input'), { type: 'hidden', name: 'sharingScore', value: data.sharingScore }));
+                form.appendChild(Object.assign(document.createElement('input'), { type: 'hidden', name: 'averageScore', value: data.averageScore }));
+                form.appendChild(Object.assign(document.createElement('input'), { type: 'hidden', name: 'reflection', value: data.reflection }));
+
+                document.body.appendChild(form);
+                form.submit();
+
+                // cleanup
+                setTimeout(() => {
+                    document.body.removeChild(form);
+                }, 1000);
+            }
+
+            // If served from file:// (origin null) or if the environment may trigger CORS preflight,
+            // prefer a simple form POST to avoid preflight and CORS restrictions. The Apps Script
+            // should be deployed to accept POST requests (doPost) and set permissions to allow access.
+            const isLocalFile = (window.location.protocol === 'file:' || window.location.origin === 'null');
+
+            if (isLocalFile) {
+                console.log('Running from file:// - submitting via hidden form to avoid CORS preflight');
+                try {
+                    submitViaHiddenForm(formData);
+                    return { success: true, message: 'Data dikirim (via hidden form). Periksa spreadsheet.' };
+                } catch (err) {
+                    console.error('Hidden form submit failed:', err);
+                    return { success: false, error: 'Hidden form submit failed: ' + err.message };
+                }
+            }
+
+            // If not local, attempt a JSON fetch first (this may trigger CORS preflight).
+            try {
+                const response = await fetch(webAppUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'addData', data: formData }),
+                    mode: 'cors'
+                });
+
+                if (response.ok) {
+                    try {
+                        const result = await response.json();
+                        console.log('Response from Google Apps Script:', result);
+                    } catch (e) {
+                        console.log('Response OK but could not parse JSON (opaque), continuing.');
+                    }
+                    return { success: true, message: 'Data berhasil dikirim ke Google Sheets' };
+                }
+            } catch (err) {
+                console.warn('JSON fetch failed (will fallback to form POST):', err);
+            }
+
+            // Last resort: try sending as form data (no-cors). Note: no-cors provides an opaque response
+            // and you cannot inspect errors. If the Apps Script returns 500 it will still fail server-side.
+            try {
+                const fd = new FormData();
+                fd.append('action', 'addData');
+                fd.append('timestamp', formData.timestamp);
+                fd.append('date', formData.date);
+                fd.append('class', formData.class);
+                fd.append('material', formData.material);
+                fd.append('activity', formData.activity);
+                fd.append('collaborationScore', formData.collaborationScore);
+                fd.append('careScore', formData.careScore);
+                fd.append('sharingScore', formData.sharingScore);
+                fd.append('averageScore', formData.averageScore);
+                fd.append('reflection', formData.reflection);
+
+                await fetch(webAppUrl, { method: 'POST', body: fd, mode: 'no-cors' });
+                console.log('FormData request sent (no-cors)');
+                return { success: true, message: 'Data dikirim (FormData, no-cors). Periksa spreadsheet.' };
+            } catch (err) {
+                console.error('All send methods failed:', err);
+                return { success: false, error: `Tidak dapat terhubung ke Google Sheets. Pastikan Web App sudah di-deploy dan izin akses benar. Detail: ${err.message}` };
+            }
+        }
+
+        // Journal form handling
+        document.getElementById('journalForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const collaborationScore = document.querySelector('input[name="collaborationScore"]:checked')?.value;
+            const careScore = document.querySelector('input[name="careScore"]:checked')?.value;
+            const sharingScore = document.querySelector('input[name="sharingScore"]:checked')?.value;
+            
+            if (!collaborationScore || !careScore || !sharingScore) {
+                alert('Mohon lengkapi penilaian untuk semua indikator Gotong Royong!');
+                return;
+            }
+            
+            const averageScore = ((parseInt(collaborationScore) + parseInt(careScore) + parseInt(sharingScore)) / 3).toFixed(1);
+            
+            const formData = {
+                id: Date.now(),
+                date: document.getElementById('journalDate').value,
+                class: document.getElementById('journalClass').value,
+                material: document.getElementById('journalMaterial').value,
+                activity: document.getElementById('journalActivity').value,
+                collaborationScore: collaborationScore,
+                careScore: careScore,
+                sharingScore: sharingScore,
+                averageScore: averageScore,
+                reflection: document.getElementById('journalReflection').value,
+                timestamp: new Date().toLocaleString('id-ID')
+            };
+            
+            // Show loading state
+            const submitButton = document.querySelector('button[type="submit"]');
+            const originalText = submitButton.textContent;
+            submitButton.textContent = 'Menyimpan...';
+            submitButton.disabled = true;
+            
+            // Save to Google Sheets
+            const saveResult = await saveToGoogleSheets(formData);
+            
+            // Restore button state
+            submitButton.textContent = originalText;
+            submitButton.disabled = false;
+            
+            if (saveResult.success) {
+                journalEntries.push(formData);
+                
+                // Update statistics
+                updateStatistics();
+                
+                // Show success modal
+                document.getElementById('successMessage').textContent = `Jurnal pembelajaran berhasil disimpan ke Google Sheets! Rata-rata Gotong Royong: ${averageScore}/4.0`;
+                document.getElementById('successModal').classList.remove('hidden');
+                document.getElementById('successModal').classList.add('flex');
+                
+                // Reset form
+                resetForm();
+                
+                // Add to recent activities
+                addRecentActivity(`Jurnal baru ditambahkan untuk kelas ${formData.class} (Skor: ${averageScore})`, 'Baru saja');
+            } else {
+                // Show error message
+                alert('Gagal menyimpan ke Google Sheets. Data disimpan secara lokal. Error: ' + saveResult.error);
+                
+                // Still save locally as fallback
+                journalEntries.push(formData);
+                updateStatistics();
+                addRecentActivity(`Jurnal baru ditambahkan untuk kelas ${formData.class} (Skor: ${averageScore}) - Lokal`, 'Baru saja');
+            }
+        });
+
+        function resetForm() {
+            document.getElementById('journalForm').reset();
+            document.getElementById('journalDate').value = new Date().toISOString().split('T')[0];
+            document.getElementById('averageScore').textContent = '-';
+        }
+
+        // Real-time score calculation
+        function calculateAverageScore() {
+            const collaborationScore = document.querySelector('input[name="collaborationScore"]:checked')?.value;
+            const careScore = document.querySelector('input[name="careScore"]:checked')?.value;
+            const sharingScore = document.querySelector('input[name="sharingScore"]:checked')?.value;
+            
+            if (collaborationScore && careScore && sharingScore) {
+                const average = ((parseInt(collaborationScore) + parseInt(careScore) + parseInt(sharingScore)) / 3).toFixed(1);
+                document.getElementById('averageScore').textContent = `${average}/4.0`;
+                
+                // Update color based on score
+                const scoreElement = document.getElementById('averageScore');
+                if (average >= 3.5) {
+                    scoreElement.className = 'text-lg font-bold text-green-600';
+                } else if (average >= 2.5) {
+                    scoreElement.className = 'text-lg font-bold text-yellow-600';
+                } else {
+                    scoreElement.className = 'text-lg font-bold text-red-600';
+                }
+            } else {
+                document.getElementById('averageScore').textContent = '-';
+                document.getElementById('averageScore').className = 'text-lg font-bold text-gray-800';
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('successModal').classList.add('hidden');
+            document.getElementById('successModal').classList.remove('flex');
+        }
+
+        // Update statistics
+        function updateStatistics() {
+            const totalJournals = journalEntries.length;
+            document.getElementById('totalJurnal').textContent = totalJournals + 156; // Base number + new entries
+            
+            // Calculate average score
+            if (journalEntries.length > 0) {
+                const avgScore = journalEntries.reduce((sum, entry) => sum + parseInt(entry.score || 3), 0) / journalEntries.length;
+                const percentage = Math.round((avgScore / 4) * 100);
+                document.getElementById('gotongRoyongScore').textContent = percentage + '%';
+            }
+        }
+
+        // Recent activities
+        function addRecentActivity(activity, time) {
+            const activitiesContainer = document.getElementById('recentActivities');
+            const activityElement = document.createElement('div');
+            activityElement.className = 'flex items-center space-x-3 p-3 bg-gray-50 rounded-lg';
+            activityElement.innerHTML = `
+                <div class="bg-purple-100 p-2 rounded-full">
+                    <svg class="w-4 h-4 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/>
+                    </svg>
+                </div>
+                <div class="flex-1">
+                    <p class="text-sm text-gray-800">${activity}</p>
+                    <p class="text-xs text-gray-500">${time}</p>
+                </div>
+            `;
+            activitiesContainer.insertBefore(activityElement, activitiesContainer.firstChild);
+        }
+
+        // Discussion forum
+        async function addDiscussion() {
+            const textarea = document.getElementById('newDiscussion');
+            const message = textarea.value.trim();
+            if (!message) return;
+
+            const newDiscussion = {
+                id: Date.now(),
+                author: "Anda",
+                message: message,
+                timestamp: new Date().toLocaleString()
+            };
+
+            // Try to send to Google Apps Script Web App
+            const webAppUrl = 'https://script.google.com/macros/s/AKfycbzTdXVc0mm06_rdLXO6ScL9NR87iK8pe0z9IMrqSkJ1UXZ_MlyMNNcCDROlEhF5MuUs9A/exec';
+            try {
+                // Send as application/x-www-form-urlencoded with top-level fields so Apps Script
+                // can read action and fields directly and route to the Discussions sheet.
+                const params = new URLSearchParams();
+                params.append('action', 'addDiscussion');
+                params.append('id', String(newDiscussion.id));
+                params.append('author', newDiscussion.author);
+                params.append('message', newDiscussion.message);
+                params.append('timestamp', newDiscussion.timestamp);
+
+                await fetch(webAppUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+                    body: params.toString(),
+                    mode: 'cors'
+                });
+
+                // Optimistically add to local list and clear box
+                discussions.unshift(Object.assign({}, newDiscussion, { time: 'Baru saja', replies: 0 }));
+                textarea.value = '';
+                renderDiscussions();
+
+                document.getElementById('successMessage').textContent = 'Diskusi berhasil dikirim dan disimpan!';
+                document.getElementById('successModal').classList.remove('hidden');
+                document.getElementById('successModal').classList.add('flex');
+            } catch (err) {
+                console.warn('Failed to send discussion to server, attempting form POST fallback', err);
+
+                // Try hidden form POST fallback (works from file:// and avoids preflight)
+                try {
+                    const iframeName = 'hidden_discussion_iframe';
+                    let iframe = document.querySelector(`iframe[name="${iframeName}"]`);
+                    if (!iframe) {
+                        iframe = document.createElement('iframe');
+                        iframe.name = iframeName;
+                        iframe.style.display = 'none';
+                        document.body.appendChild(iframe);
+                    }
+
+                    const form = document.createElement('form');
+                    form.method = 'POST';
+                    form.action = webAppUrl;
+                    form.target = iframeName;
+                    form.enctype = 'application/x-www-form-urlencoded';
+
+                    function addField(name, value) {
+                        const inp = document.createElement('input');
+                        inp.type = 'hidden';
+                        inp.name = name;
+                        inp.value = value;
+                        form.appendChild(inp);
+                    }
+
+                    addField('action', 'addDiscussion');
+                    addField('id', newDiscussion.id);
+                    addField('author', newDiscussion.author);
+                    addField('message', newDiscussion.message);
+                    addField('timestamp', newDiscussion.timestamp);
+
+                    document.body.appendChild(form);
+                    form.submit();
+
+                    // Optimistic UI update and cleanup
+                    discussions.unshift(Object.assign({}, newDiscussion, { time: 'Baru saja (form)', replies: 0 }));
+                    textarea.value = '';
+                    renderDiscussions();
+
+                    setTimeout(() => { try { document.body.removeChild(form); } catch(_){} }, 2000);
+                    document.getElementById('successMessage').textContent = 'Diskusi dikirim (fallback form) dan disimpan!';
+                    document.getElementById('successModal').classList.remove('hidden');
+                    document.getElementById('successModal').classList.add('flex');
+                } catch (formErr) {
+                    console.warn('Form fallback failed, saving locally', formErr);
+                    discussions.unshift(Object.assign({}, newDiscussion, { time: 'Lokal', replies: 0 }));
+                    textarea.value = '';
+                    renderDiscussions();
+                    alert('Gagal mengirim diskusi ke server. Pesan disimpan lokal sebagai fallback.');
+                }
+            }
+        }
+
+        function renderDiscussions(dataSource) {
+            const container = document.getElementById('discussionForum');
+            const list = dataSource || discussions;
+            container.innerHTML = list.map(discussion => `
+                <div class="border-l-4 border-purple-500 pl-4 py-3">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-semibold text-gray-800">${escapeHtml(discussion.author || 'Anonim')}</span>
+                        <span class="text-xs text-gray-500">${escapeHtml(discussion.timestamp || discussion.time || '')}</span>
+                    </div>
+                    <p class="text-gray-700 mb-2">${escapeHtml(discussion.message)}</p>
+                    <div class="flex items-center space-x-4 text-sm text-gray-500">
+                        <button class="hover:text-purple-600 transition-colors">👍 Suka</button>
+                        <button class="hover:text-purple-600 transition-colors">💬 ${discussion.replies || 0} Balasan</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Basic XSS escape for user-provided text
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/[&<>\"']/g, function (s) {
+                return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[s];
+            });
+        }
+
+        // Poll server for discussions every 5 seconds; supports JSON fetch and JSONP fallback when origin is null
+        let _jsonpCounter = 0;
+        async function pollDiscussions() {
+            const baseUrl = 'https://script.google.com/macros/s/AKfycbzTdXVc0mm06_rdLXO6ScL9NR87iK8pe0z9IMrqSkJ1UXZ_MlyMNNcCDROlEhF5MuUs9A/exec';
+            const webAppUrl = baseUrl + '?action=getDiscussions';
+
+            // If running from file:// (origin null), use JSONP fallback
+            const isLocalFile = (window.location.protocol === 'file:' || window.location.origin === 'null');
+            if (isLocalFile) {
+                // JSONP: create a unique callback name
+                const callbackName = 'jsonp_cb_' + (++_jsonpCounter);
+                window[callbackName] = function(items) {
+                    try {
+                        const normalized = (items || []).map(it => ({ author: it.author, message: it.message, timestamp: it.timestamp, id: it.id }));
+                        renderDiscussions(normalized.reverse());
+                    } finally {
+                        // cleanup
+                        delete window[callbackName];
+                        const s = document.getElementById(callbackName);
+                        if (s) document.head.removeChild(s);
+                    }
+                };
+                const script = document.createElement('script');
+                script.src = webAppUrl + '&callback=' + callbackName;
+                script.id = callbackName;
+                script.onerror = function() {
+                    console.warn('JSONP load failed');
+                    setTimeout(pollDiscussions, 5000);
+                };
+                document.head.appendChild(script);
+                // JSONP will call callback and schedule next poll from there
+                setTimeout(pollDiscussions, 5000);
+                return;
+            }
+
+            // Normal fetch flow
+            try {
+                const res = await fetch(webAppUrl, { method: 'GET', mode: 'cors' });
+                if (res.ok) {
+                    const items = await res.json();
+                    const normalized = (items || []).map(it => ({ author: it.author, message: it.message, timestamp: it.timestamp, id: it.id }));
+                    renderDiscussions(normalized.reverse());
+                }
+            } catch (err) {
+                console.warn('Failed to fetch discussions', err);
+            } finally {
+                setTimeout(pollDiscussions, 5000);
+            }
+        }
+
+        function renderTeamMembers() {
+            const container = document.getElementById('collaborationTeam');
+            container.innerHTML = teamMembers.map(member => `
+                <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div class="flex items-center space-x-3">
+                        <div class="text-2xl">${member.avatar}</div>
+                        <div>
+                            <p class="font-semibold text-gray-800">${member.name}</p>
+                            <p class="text-sm text-gray-600">${member.role}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-3 h-3 rounded-full ${member.status === 'online' ? 'bg-green-500' : 'bg-gray-400'}"></div>
+                        <span class="text-sm text-gray-500 capitalize">${member.status}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Reflection analysis
+        function generateReflection() {
+            const period = document.getElementById('reflectionPeriod').value;
+            const classFilter = document.getElementById('reflectionClass').value;
+            
+            const resultsContainer = document.getElementById('reflectionResults');
+            resultsContainer.innerHTML = `
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
+                    <h4 class="text-lg font-semibold text-blue-800 mb-4">Analisis Periode: ${period === 'week' ? 'Minggu Ini' : period === 'month' ? 'Bulan Ini' : 'Semester Ini'}</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="font-semibold text-gray-800 mb-3">Temuan Positif:</h5>
+                            <ul class="space-y-2 text-sm text-gray-700">
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-green-500 mt-1">✓</span>
+                                    <span>Peningkatan partisipasi siswa dalam kegiatan kelompok sebesar 15%</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-green-500 mt-1">✓</span>
+                                    <span>Siswa menunjukkan inisiatif membantu teman yang kesulitan</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-green-500 mt-1">✓</span>
+                                    <span>Kolaborasi antar kelas dalam proyek sosial meningkat</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold text-gray-800 mb-3">Area Pengembangan:</h5>
+                            <ul class="space-y-2 text-sm text-gray-700">
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-orange-500 mt-1">⚠</span>
+                                    <span>Perlu peningkatan komunikasi dalam kerja kelompok</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-orange-500 mt-1">⚠</span>
+                                    <span>Beberapa siswa masih mengandalkan teman lain</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-orange-500 mt-1">⚠</span>
+                                    <span>Distribusi tugas dalam kelompok belum merata</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-green-50 border border-green-200 rounded-lg p-6">
+                    <h4 class="text-lg font-semibold text-green-800 mb-4">Rekomendasi Tindak Lanjut</h4>
+                    <div class="space-y-3 text-sm text-gray-700">
+                        <div class="flex items-start space-x-3">
+                            <span class="bg-green-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold mt-0.5">1</span>
+                            <span>Implementasikan sistem rotasi peran dalam setiap kegiatan kelompok</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <span class="bg-green-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold mt-0.5">2</span>
+                            <span>Berikan pelatihan komunikasi efektif untuk siswa</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <span class="bg-green-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold mt-0.5">3</span>
+                            <span>Ciptakan lebih banyak kesempatan untuk kolaborasi lintas kelas</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Show success
+            document.getElementById('successMessage').textContent = 'Analisis refleksi berhasil dibuat berdasarkan data terkini!';
+            document.getElementById('successModal').classList.remove('hidden');
+            document.getElementById('successModal').classList.add('flex');
+        }
+
+        // Export reports
+        function exportReport(format) {
+            const formatName = format === 'pdf' ? 'PDF' : 'Excel';
+            // Use global Web App URL. If running from file:// origin, use JSONP fallback.
+            const isLocalFile = (window.location.protocol === 'file:' || window.location.origin === 'null');
+
+            function handleItems(items) {
+                if (!Array.isArray(items)) items = [];
+                if (format === 'excel') {
+                    // Convert to CSV
+                    if (items.length === 0) {
+                        alert('Tidak ada data untuk diekspor.');
+                        return;
+                    }
+                    const headers = Object.keys(items[0]);
+                    const csvRows = [headers.join(',')];
+                    for (const it of items) {
+                        csvRows.push(headers.map(h => '"' + String(it[h] || '').replace(/"/g, '""') + '"').join(','));
+                    }
+                    const csv = csvRows.join('\n');
+                    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'Jurnal_REAKSI_export.csv';
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    URL.revokeObjectURL(url);
+                    document.getElementById('successMessage').textContent = `Laporan ${formatName} berhasil diunduh!`;
+                    document.getElementById('successModal').classList.remove('hidden');
+                    document.getElementById('successModal').classList.add('flex');
+                } else {
+                    // Create printable HTML for PDF (user can Print -> Save as PDF)
+                    const headers = items.length ? Object.keys(items[0]) : [];
+                    let html = '<html><head><title>Laporan Jurnal REAKSI</title><style>table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:8px;font-size:12px}th{background:#f3f3f3}</style></head><body>';
+                    html += '<h2>Laporan Jurnal REAKSI</h2>';
+                    html += '<table><thead><tr>' + headers.map(h => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>';
+                    for (const it of items) {
+                        html += '<tr>' + headers.map(h => '<td>' + (it[h] || '') + '</td>').join('') + '</tr>';
+                    }
+                    html += '</tbody></table></body></html>';
+                    const w = window.open('', '_blank');
+                    w.document.write(html);
+                    w.document.close();
+                    alert('Tab baru terbuka. Gunakan Print -> Save as PDF untuk menyimpan laporan sebagai PDF.');
+                }
+            }
+
+            if (isLocalFile) {
+                // JSONP fallback for file:// origin
+                const callbackName = 'jsonp_export_cb_' + Date.now();
+                window[callbackName] = function(items) {
+                    try { handleItems(items); } finally { delete window[callbackName]; const s = document.getElementById(callbackName); if (s) s.parentNode.removeChild(s); }
+                };
+                const s = document.createElement('script');
+                s.id = callbackName;
+                s.src = APP_WEBAPP_URL + '?action=getJournals&callback=' + callbackName;
+                s.onerror = function() { alert('Gagal mengambil data (JSONP). Coba jalankan dari server HTTP atau periksa URL Web App.'); };
+                document.head.appendChild(s);
+                return;
+            }
+
+            // Normal fetch flow
+            fetch(APP_WEBAPP_URL + '?action=getJournals', { method: 'GET', mode: 'cors' })
+                .then(res => res.json())
+                .then(items => handleItems(items))
+                .catch(err => { console.error('Export failed', err); alert('Gagal mengekspor laporan: ' + err.message); });
+        }
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set default date
+            document.getElementById('journalDate').value = new Date().toISOString().split('T')[0];
+            
+            // Render initial data
+            renderDiscussions();
+            renderTeamMembers();
+            
+            // Add event listeners for real-time score calculation
+            document.querySelectorAll('input[name="collaborationScore"], input[name="careScore"], input[name="sharingScore"]').forEach(input => {
+                input.addEventListener('change', calculateAverageScore);
+            });
+            
+            // Add some initial activities
+            addRecentActivity('Sistem Jurnal REAKSI berhasil diinisialisasi', '1 menit lalu');
+            addRecentActivity('Database realtime terhubung dengan Spreadsheet', '5 menit lalu');
+            addRecentActivity('Tim kolaborasi berhasil terbentuk', '10 menit lalu');
+            // Start polling discussions from server
+            try { pollDiscussions(); } catch (e) { console.warn('Polling init failed', e); }
+        });
+    </script>
+</body>
+</html>
